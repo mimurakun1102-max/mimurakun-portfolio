@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MIMURAKUN | Portfolio</title>
-  <meta name="theme-color" content="#F04438" />
+  <meta name="theme-color" content="#1a1a1a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display+SC:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
   <section class="hero" id="top">
     <h1 class="sr-only">MODELER/STUDENT MIMURAKUN</h1>
 
-    <!-- 流れるテキスト（ヒーロー画像の上部に固定） -->
+    <!-- 流れるテキスト（ヒーロー画像の上部に配置） -->
     <div class="marquee-box">
       <div class="marquee-track">
         <span class="marquee-text">13歳の頃からCGをはじめた高校生のポートフォリオサイトです。13歳の頃からCGをはじめた高校生のポートフォリオサイトです。</span>
@@ -42,11 +42,11 @@
     </div>
 
     <picture class="hero-picture">
-  <!-- 画面幅768px以下（スマホ）のときだけ 2.jpg を読み込む -->
-  <source media="(max-width: 768px)" srcset="2.png" />
-  <!-- PC版はこれまで通り hero_image.png を表示 -->
-  <img class="hero-img" src="hero_image.png" alt="MODELER/STUDENT MIMURAKUN" />
-</picture>
+      <!-- 画面幅768px以下（スマホ）のときだけ 2.png を読み込む -->
+      <source media="(max-width: 768px)" srcset="2.png" />
+      <!-- PC版はこれまで通り hero_image.png を表示 -->
+      <img class="hero-img" src="hero_image.png" alt="MODELER/STUDENT MIMURAKUN" />
+    </picture>
   </section>
 
   <!-- 2枚目：WORKSセクション -->
@@ -81,9 +81,9 @@
         <!-- CGギャラリーページへ移動 -->
         <a href="./modeling.html" class="more-btn" aria-label="3D-Modelingのギャラリーページへ">
           <svg class="more-arrow" viewBox="0 0 24 24">
-         <line x1="3" y1="12" x2="20" y2="12"></line>
-         <polyline points="13 5 20 12 13 19"></polyline>
-         </svg>
+            <line x1="3" y1="12" x2="20" y2="12"></line>
+            <polyline points="13 5 20 12 13 19"></polyline>
+          </svg>
           <span class="more-label">MORE</span>
         </a>
       </div>
@@ -125,15 +125,13 @@
         <!-- 写真・映像ギャラリーページへ移動 -->
         <a href="./videos-photos.html" class="more-btn" aria-label="Videos/Photosのギャラリーページへ">
           <svg class="more-arrow" viewBox="0 0 24 24">
-          <line x1="3" y1="12" x2="20" y2="12"></line>
+            <line x1="3" y1="12" x2="20" y2="12"></line>
             <polyline points="13 5 20 12 13 19"></polyline>
           </svg>
           <span class="more-label">MORE</span>
         </a>
       </div>
     </div>
-  </section>
-
   </section>
 
   <!-- WORKSからプロフィールへのブラインド切り替え -->
@@ -149,9 +147,6 @@
     <div class="blind-row"><span></span></div>
     <div class="blind-row"><span></span></div>
   </div>
-
-  <!-- 3枚目：About Me / プロフィールセクション -->
-  <section class="profile" id="about">
 
   <!-- 3枚目：About Me / プロフィールセクション -->
   <section class="profile" id="about">

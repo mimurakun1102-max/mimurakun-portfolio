@@ -34,11 +34,11 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #F04438; /* 上のtheme-colorと同じ色にする */
+  background-color: #1a1a1a;
 }
 
 body {
-  background-color: var(--color-white);
+  background-color: #1a1a1a;
   color: var(--color-black);
   font-family: var(--font-sans-en), var(--font-sans-jp);
   overflow-x: hidden;
@@ -82,7 +82,7 @@ a {
 ========================================= */
 .menu-btn {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   right: 0;
   z-index: 120;
   width: clamp(60px, 7.2vw, 96px);
@@ -192,7 +192,9 @@ body.page-gallery .menu-btn {
   width: 100%;
   height: 100vh;
   height: 100dvh;
+  min-height: 100svh;
   overflow: hidden;
+  background-color: #1a1a1a;
 }
 
 .hero-picture {
@@ -211,7 +213,7 @@ body.page-gallery .menu-btn {
 
 .marquee-box {
   position: absolute;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   left: 0;
   z-index: 10;
   width: 66%;
@@ -430,7 +432,7 @@ body.page-gallery .menu-btn {
 .blind-row:nth-child(7) span  { height: 71%; }
 .blind-row:nth-child(8) span  { height: 82%; }
 .blind-row:nth-child(9) span  { height: 90%; }
-.blind-row:nth-child(10) span { height: 96%; }
+.blind-row:nth-child(10) span { height: 100%; }
 
 /* =========================================
    TOP: Section 3 About Me / Profile
@@ -462,14 +464,20 @@ body.page-gallery .menu-btn {
 }
 
 .profile-name {
-  font-size: clamp(20px, 5.8vw, 30px);
-  margin-bottom: 14px;
+  width: 100%;
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  line-height: 1.2;
 }
+
 .profile-name .en,
 .profile-name .jp {
-  display: inline-block;
-  white-space: nowrap; /* 「みむらくん」の途中で改行されるのを禁止 */
+  white-space: nowrap;
 }
+
 .profile-name .en {
   font-family: var(--font-sans-en);
   font-weight: 400;
@@ -804,10 +812,11 @@ body.page-gallery .menu-btn {
    Responsive (スマホ・タブレット対応：768px以下)
 ========================================= */
 @media (max-width: 768px) {
-  /* ヒーロー画像：高さぴったり・左端固定 */
+  /* ヒーロー画像：ステータスバー裏まで含めて画面いっぱいに表示・左端固定 */
   .hero {
     height: 100vh;
-    height: 100dvh;
+    height: 100lvh;
+    min-height: 100dvh;
   }
 
   .hero-img {
@@ -815,10 +824,15 @@ body.page-gallery .menu-btn {
     object-position: left center;
   }
 
-  /* 流れるテキスト：右上のハンバーガーボタンとの間に少し余白を空ける */
+  /* 流れるテキスト：時計のすぐ下に収め、右上のメニューボタンと余白を取る */
   .marquee-box {
-    width: calc(100% - 76px);
+    top: env(safe-area-inset-top, 0px);
+    width: calc(100% - 72px);
     padding: 10px 0;
+  }
+
+  .marquee-text {
+    font-size: 13px;
   }
 
   /* WORKS セクション全体 */
@@ -843,7 +857,6 @@ body.page-gallery .menu-btn {
     row-gap: 10px;
   }
 
-  /* HTML構造を変えずに白枠を外し、子要素を .works-row のグリッドに直接並べる */
   .works-frame {
     display: contents;
     border: none;
@@ -873,11 +886,11 @@ body.page-gallery .menu-btn {
     grid-template-rows: clamp(68px, 21vw, 130px) clamp(46px, 14vw, 88px) clamp(18px, 5.5vw, 34px) clamp(78px, 24vw, 150px);
     gap: 6px;
   }
-  .grid-3d .item-1 { grid-column: 1 / 4; grid-row: 1 / 2; } /* レコード（全幅） */
-  .grid-3d .item-5 { grid-column: 1 / 3; grid-row: 2 / 3; } /* 廊下（中段左） */
-  .grid-3d .item-3 { grid-column: 3 / 4; grid-row: 2 / 4; } /* カメラ（中段右） */
-  .grid-3d .item-4 { grid-column: 1 / 2; grid-row: 3 / 5; } /* 机とスマホ（下段左） */
-  .grid-3d .item-2 { grid-column: 2 / 4; grid-row: 4 / 5; } /* エレベーター（下段右） */
+  .grid-3d .item-1 { grid-column: 1 / 4; grid-row: 1 / 2; }
+  .grid-3d .item-5 { grid-column: 1 / 3; grid-row: 2 / 3; }
+  .grid-3d .item-3 { grid-column: 3 / 4; grid-row: 2 / 4; }
+  .grid-3d .item-4 { grid-column: 1 / 2; grid-row: 3 / 5; }
+  .grid-3d .item-2 { grid-column: 2 / 4; grid-row: 4 / 5; }
 
   /* Videos/Photos：上に建築全幅、下に3枚積み＋縦長2本 */
   .grid-video {
@@ -886,10 +899,10 @@ body.page-gallery .menu-btn {
     grid-template-rows: clamp(56px, 16vw, 100px) clamp(210px, 64vw, 380px);
     gap: 6px;
   }
-  .grid-video > .gallery-item:nth-child(4) { grid-column: 1 / 4; grid-row: 1; } /* 建築内観 */
-  .grid-video > .grid-video-stack          { grid-column: 1 / 2; grid-row: 2; gap: 6px; } /* 3枚縦積み */
-  .grid-video > .gallery-item:nth-child(3) { grid-column: 2 / 3; grid-row: 2; } /* 車窓 */
-  .grid-video > .gallery-item:nth-child(1) { grid-column: 3 / 4; grid-row: 2; } /* 青空 */
+  .grid-video > .gallery-item:nth-child(4) { grid-column: 1 / 4; grid-row: 1; }
+  .grid-video > .grid-video-stack          { grid-column: 1 / 2; grid-row: 2; gap: 6px; }
+  .grid-video > .gallery-item:nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+  .grid-video > .gallery-item:nth-child(1) { grid-column: 3 / 4; grid-row: 2; }
 
   /* 横長の MORE → ボタン */
   .more-btn {
@@ -918,7 +931,7 @@ body.page-gallery .menu-btn {
     --row-height: clamp(16px, 3.6vh, 28px);
   }
 
-  /* プロフィール欄：中央揃え */
+  /* プロフィール欄：中央揃え＆名前を1行で収める */
   .profile {
     min-height: auto;
     padding: 56px 24px 72px;
@@ -929,7 +942,10 @@ body.page-gallery .menu-btn {
   }
 
   .profile-name {
-    font-size: clamp(24px, 7vw, 34px);
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(18px, 5.2vw, 28px);
     margin-bottom: 14px;
   }
 
