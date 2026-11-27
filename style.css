@@ -82,7 +82,7 @@ a {
 ========================================= */
 .menu-btn {
   position: fixed;
-  top: env(safe-area-inset-top, 0px);
+  top: 0; /* ← env(...) から 0 に変更 */
   right: 0;
   z-index: 120;
   width: clamp(60px, 7.2vw, 96px);
@@ -213,7 +213,7 @@ body.page-gallery .menu-btn {
 
 .marquee-box {
   position: absolute;
-  top: env(safe-area-inset-top, 0px);
+  top: 0; /* ← env(...) から 0 に変更 */
   left: 0;
   z-index: 10;
   width: 66%;
@@ -812,11 +812,11 @@ body.page-gallery .menu-btn {
    Responsive (スマホ・タブレット対応：768px以下)
 ========================================= */
 @media (max-width: 768px) {
-  /* ヒーロー画像：ステータスバー裏まで含めて画面いっぱいに表示・左端固定 */
+  /* ヒーロー画像：表示されている画面の高さぴったりに収める */
   .hero {
     height: 100vh;
-    height: 100lvh;
-    min-height: 100dvh;
+    height: 100dvh;
+    min-height: 0;
   }
 
   .hero-img {
@@ -824,9 +824,9 @@ body.page-gallery .menu-btn {
     object-position: left center;
   }
 
-  /* 流れるテキスト：時計のすぐ下に収め、右上のメニューボタンと余白を取る */
+  /* 流れるテキスト：上部バーのすぐ下に配置 */
   .marquee-box {
-    top: env(safe-area-inset-top, 0px);
+    top: 0;
     width: calc(100% - 72px);
     padding: 10px 0;
   }
