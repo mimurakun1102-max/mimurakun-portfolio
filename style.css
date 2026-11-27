@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #F04438; /* 上のtheme-colorと同じ色にする */
 }
 
 body {
@@ -461,14 +462,14 @@ body.page-gallery .menu-btn {
 }
 
 .profile-name {
-  font-size: clamp(28px, 4.5vw, 52px);
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-align: center;
-  margin-bottom: clamp(20px, 3vw, 32px);
-  line-height: 1.2;
+  font-size: clamp(20px, 5.8vw, 30px);
+  margin-bottom: 14px;
 }
-
+.profile-name .en,
+.profile-name .jp {
+  display: inline-block;
+  white-space: nowrap; /* 「みむらくん」の途中で改行されるのを禁止 */
+}
 .profile-name .en {
   font-family: var(--font-sans-en);
   font-weight: 400;
