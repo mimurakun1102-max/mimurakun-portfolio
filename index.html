@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIMURAKUN | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display+SC:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- 右上の固定メニューボタン -->
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- オーバーレイメニュー -->
+  <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+    <ul class="nav-list">
+      <li><a href="./index.html#top" class="nav-link is-current">TOP</a></li>
+      <li><a href="./modeling.html" class="nav-link">3d-modeling</a></li>
+      <li><a href="./videos-photos.html" class="nav-link">videoes/photoes</a></li>
+      <li><a href="./index.html#about" class="nav-link">about me</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1枚目：ヒーローセクション -->
+  <section class="hero" id="top">
+    <h1 class="sr-only">MODELER/STUDENT MIMURAKUN</h1>
+
+    <!-- 流れるテキスト（ヒーロー画像の上部に固定） -->
+    <div class="marquee-box">
+      <div class="marquee-track">
+        <span class="marquee-text">13歳の頃からCGをはじめた高校生のポートフォリオサイトです。13歳の頃からCGをはじめた高校生のポートフォリオサイトです。</span>
+        <span class="marquee-text" aria-hidden="true">13歳の頃からCGをはじめた高校生のポートフォリオサイトです。13歳の頃からCGをはじめた高校生のポートフォリオサイトです。</span>
+      </div>
+    </div>
+
+    <picture class="hero-picture">
+  <!-- 画面幅768px以下（スマホ）のときだけ 2.jpg を読み込む -->
+  <source media="(max-width: 768px)" srcset="2.png" />
+  <!-- PC版はこれまで通り hero_image.png を表示 -->
+  <img class="hero-img" src="hero_image.png" alt="MODELER/STUDENT MIMURAKUN" />
+</picture>
+  </section>
+
+  <!-- 2枚目：WORKSセクション -->
+  <section class="works" id="works">
+    <h2 class="works-heading">WORKS</h2>
+
+    <!-- 3D-Modeling -->
+    <div class="works-block">
+      <div class="works-row">
+        <div class="works-frame">
+          <h3 class="works-category">3D-Modeling</h3>
+
+          <div class="grid-3d">
+            <div class="gallery-item item-1" data-lightbox data-title="Record Player" data-desc="Blender">
+              <img class="img-record-work" src="./record.jpg" alt="レコードの3D作品" />
+            </div>
+            <div class="gallery-item item-2" data-lightbox data-title="Elevator" data-desc="Blender">
+              <img src="elevator.jpg" alt="エレベーターの3D作品" />
+            </div>
+            <div class="gallery-item item-3" data-lightbox data-title="Film Camera" data-desc="Blender">
+              <img src="camera.png" alt="カメラの3D作品" />
+            </div>
+            <div class="gallery-item item-4" data-lightbox data-title="I want to see you" data-desc="Blender">
+              <img src="emo.jpg" alt="机とスマホの3D作品" />
+            </div>
+            <div class="gallery-item item-5" data-lightbox data-title="Corridor" data-desc="Blender">
+              <img src="holorhole.png" alt="廊下の3D作品" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CGギャラリーページへ移動 -->
+        <a href="./modeling.html" class="more-btn" aria-label="3D-Modelingのギャラリーページへ">
+          <svg class="more-arrow" viewBox="0 0 24 24">
+         <line x1="3" y1="12" x2="20" y2="12"></line>
+         <polyline points="13 5 20 12 13 19"></polyline>
+         </svg>
+          <span class="more-label">MORE</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Videos/Photos -->
+    <div class="works-block">
+      <div class="works-row">
+        <div class="works-frame">
+          <h3 class="works-category">Videos/Photos</h3>
+
+          <div class="grid-video">
+            <div class="gallery-item" data-lightbox data-title="Summer Sky" data-desc="Photo">
+              <img src="sky.jpg" alt="青空と草原" />
+            </div>
+
+            <div class="grid-video-stack">
+              <div class="gallery-item" data-lightbox data-title="School Festival" data-desc="Video">
+                <img src="schoolproject1.jpg" alt="学園祭の出展映像作品" />
+              </div>
+              <div class="gallery-item" data-lightbox data-title="School Festival" data-desc="Video">
+                <img class="img-crop-letterbox" src="schoolproject2.jpg" alt="学園祭の出展映像作品" />
+              </div>
+              <div class="gallery-item" data-lightbox data-title="School Festival" data-desc="Video">
+                <img class="img-crop-letterbox" src="schoolproject3.jpg" alt="学園祭の出展映像作品" />
+              </div>
+            </div>
+
+            <div class="gallery-item" data-lightbox data-title="Morning" data-desc="Photo">
+              <img src="bus.jpg" alt="車窓の風景" />
+            </div>
+
+            <div class="gallery-item" data-lightbox data-title="新国立美術館" data-desc="Photo">
+              <img src="shinbi.JPG" alt="建築内観" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 写真・映像ギャラリーページへ移動 -->
+        <a href="./videos-photos.html" class="more-btn" aria-label="Videos/Photosのギャラリーページへ">
+          <svg class="more-arrow" viewBox="0 0 24 24">
+          <line x1="3" y1="12" x2="20" y2="12"></line>
+            <polyline points="13 5 20 12 13 19"></polyline>
+          </svg>
+          <span class="more-label">MORE</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </section>
+
+  <!-- WORKSからプロフィールへのブラインド切り替え -->
+  <div class="section-blinds" aria-hidden="true">
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+    <div class="blind-row"><span></span></div>
+  </div>
+
+  <!-- 3枚目：About Me / プロフィールセクション -->
+  <section class="profile" id="about">
+
+  <!-- 3枚目：About Me / プロフィールセクション -->
+  <section class="profile" id="about">
+    <div class="profile-inner">
+      <div class="profile-banner">
+        <img class="img-record-banner" src="./record.jpg" alt="プロフィールバナー" />
+      </div>
+
+      <h2 class="profile-name">
+        <span class="en">Mimurakun / </span><span class="jp">みむらくん</span>
+      </h2>
+
+      <div class="profile-meta">
+        <p>主な使用ソフト：<span class="en">blender/Davinci Rezolve/AviUtl</span></p>
+        <p>年齢：17歳</p>
+      </div>
+
+      <p class="profile-bio">
+        3Dモデリングや映像編集を勉強中。身のまわりの風景や光を観察しながら、少しずつ作品を制作しています。
+      </p>
+
+      <div class="social-links">
+        <a href="https://x.com/mimurakuncg" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M4 4l6.5 8.5L4 20h2.5l5.2-6 4.8 6H20l-6.8-8.9L19.5 4H17l-4.8 5.6L7.8 4H4z"/>
+          </svg>
+        </a>
+        <a href="mailto:mimurakun1102@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v11a1.5 1.5 0 0 0 1.5 1.5h2V11l5.5 4.2L17.5 11v8.5h2A1.5 1.5 0 0 0 21 18V7a1.5 1.5 0 0 0-2.4-1.2L12 10.8 5.4 5.8A1.5 1.5 0 0 0 3 7z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/mimurakun1102-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品拡大用ライトボックス -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <p class="lightbox-caption-title" id="lightboxTitle"></p>
+      <p class="lightbox-caption-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

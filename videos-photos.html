@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos/Photos | MIMURAKUN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display+SC:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="page-gallery">
+
+  <!-- 右上の固定メニューボタン -->
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- オーバーレイメニュー -->
+  <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+    <ul class="nav-list">
+      <li><a href="./index.html#top" class="nav-link">TOP</a></li>
+      <li><a href="./modeling.html" class="nav-link">3d-modeling</a></li>
+      <li><a href="./videos-photos.html" class="nav-link is-current">videoes/photoes</a></li>
+      <li><a href="./index.html#about" class="nav-link">about me</a></li>
+    </ul>
+  </nav>
+
+  <!-- ヘッダー -->
+  <header class="gallery-header">
+    <a href="./index.html" class="back-link">← BACK TO TOP</a>
+    <div class="gallery-title-wrap">
+      <div>
+        <h1 class="gallery-page-title">VIDEOS/PHOTOS</h1>
+        <p class="gallery-page-sub">撮影した写真・映像カットのアーカイブ</p>
+      </div>
+
+      <!-- 絞り込みフィルター -->
+      <div class="filter-bar" role="group" aria-label="カテゴリー絞り込み">
+        <button class="filter-btn is-active" type="button" data-filter="all">ALL</button>
+        <button class="filter-btn" type="button" data-filter="photo">PHOTOS</button>
+        <button class="filter-btn" type="button" data-filter="video">VIDEOS</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ギャラリー本体 -->
+  <main class="gallery-main">
+    <div class="gallery-board">
+      <div class="work-grid">
+
+        <article class="work-card" data-category="photo" data-lightbox data-title="Architecture" data-desc="Photo">
+          <div class="work-thumb is-portrait">
+            <span class="work-badge">PHOTO</span>
+            <img src="shinbi.JPG" alt="建築内観の写真" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">新国立美術館</h2>
+              <span class="work-meta">Photo</span>
+            </div>
+            <p class="work-desc">大好きな場所でふと撮った一枚</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="video" data-lightbox data-title="Making Scene" data-desc="Video Still / Color Grading">
+          <div class="work-thumb">
+            <span class="work-badge">VIDEO</span>
+            <img class="img-crop-letterbox" src="schoolproject1.jpg" alt="学園祭の出展映像作品" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Making Scene</h2>
+              <span class="work-meta">Video</span>
+            </div>
+            <p class="work-desc">高校の文化祭で披露した映像作品の一部始終です。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="photo" data-lightbox data-title="Summer Sky" data-desc="Photo">
+          <div class="work-thumb">
+            <span class="work-badge">PHOTO</span>
+            <img src="sky.jpg" alt="青空と草原" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Summer Sky</h2>
+              <span class="work-meta">Photo</span>
+            </div>
+            <p class="work-desc">みんなだいすき夏の入道雲と草原の風景。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="photo" data-lightbox data-title="Drive" data-desc="Photo">
+          <div class="work-thumb">
+            <span class="work-badge">PHOTO</span>
+            <img src="bus.jpg" alt="車窓の風景" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Morning</h2>
+              <span class="work-meta">Photo</span>
+            </div>
+            <p class="work-desc">部活の合宿で撮った一枚</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ページ下部ナビ -->
+  <footer class="gallery-footer">
+    <a href="./modeling.html" class="page-nav-btn">← 3D-MODELING</a>
+    <a href="./index.html" class="page-nav-btn">TOP →</a>
+  </footer>
+
+  <!-- 拡大用ライトボックス -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <p class="lightbox-caption-title" id="lightboxTitle"></p>
+      <p class="lightbox-caption-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

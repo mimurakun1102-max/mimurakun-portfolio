@@ -1,0 +1,959 @@
+/* =========================================
+   日暮れゴシックの読み込み設定
+   ※フォントファイルを fonts/ フォルダに配置してください
+========================================= */
+@font-face {
+  font-family: "Higure Gothic";
+  src: url("./fonts/HigureGothic-Regular.woff2") format("woff2"),
+       url("./fonts/HigureGothic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-red: #F04438;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-gray: #D9D9D9;
+  --color-text-muted: #8E8E8E;
+
+  /* WORKS・ギャラリーの背景色（黒ベースにしたい場合は #000000 に変更） */
+  --works-bg: var(--color-red);
+
+  --font-serif: "Playfair Display SC", serif;
+  --font-sans-en: "Alata", sans-serif;
+  --font-sans-jp: "Higure Gothic", "Zen Kaku Gothic New", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans-en), var(--font-sans-jp);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.page-gallery {
+  background-color: var(--works-bg);
+  color: var(--color-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================
+   共通：右上の固定ハンバーガーボタン & メニュー
+========================================= */
+.menu-btn {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 120;
+  width: clamp(60px, 7.2vw, 96px);
+  height: clamp(60px, 7.2vw, 96px);
+  background-color: var(--color-red);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+body.page-gallery .menu-btn {
+  border-left: 2px solid var(--color-white);
+  border-bottom: 2px solid var(--color-white);
+}
+
+.menu-btn:hover {
+  opacity: 0.9;
+}
+
+.menu-btn span {
+  display: block;
+  width: 48%;
+  height: 2px;
+  background-color: var(--color-white);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-btn.is-open {
+  border-color: transparent !important;
+}
+.menu-btn.is-open span:nth-child(1) {
+  transform: translateY(12px) rotate(45deg);
+}
+.menu-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.is-open span:nth-child(3) {
+  transform: translateY(-12px) rotate(-45deg);
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 110;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-list {
+  list-style: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.nav-list a {
+  font-family: var(--font-sans-en);
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  color: var(--color-white);
+  letter-spacing: 0.06em;
+  transition: color 0.2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.is-current {
+  color: var(--color-red);
+}
+
+/* =========================================
+   共通：トリミング補助クラス
+========================================= */
+.img-record-work {
+  object-position: 50% 44%;
+}
+.img-record-banner {
+  object-position: 50% 52%;
+}
+.img-crop-letterbox {
+  transform: scale(1.14);
+}
+.gallery-item:hover .img-crop-letterbox,
+.work-card:hover .img-crop-letterbox {
+  transform: scale(1.18);
+}
+
+/* =========================================
+   TOP: Section 1 Hero
+========================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.hero-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.marquee-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 66%;
+  max-width: 960px;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  overflow: hidden;
+  padding: clamp(8px, 1.1vw, 16px) 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+.marquee-text {
+  font-family: var(--font-sans-jp);
+  font-size: clamp(13px, 1.8vw, 24px);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding-right: 2rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* =========================================
+   TOP: Section 2 WORKS
+========================================= */
+.works {
+  background-color: var(--works-bg);
+  color: var(--color-white);
+  padding: clamp(24px, 3.5vw, 56px) clamp(16px, 4vw, 64px) clamp(360px, 70vh, 580px);
+}
+
+.works-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.works-block {
+  max-width: 1360px;
+  margin: 0 auto clamp(44px, 6vw, 84px);
+}
+
+.works-block:last-child {
+  margin-bottom: 0;
+}
+
+.works-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(68px, 8.2vw, 116px);
+  gap: clamp(10px, 1.2vw, 18px);
+  align-items: stretch;
+  width: 100%;
+}
+
+.works-frame {
+  min-width: 0;
+  border: 2.5px solid var(--color-white);
+  padding: clamp(12px, 1.8vw, 24px) clamp(12px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(10px, 1.6vw, 22px);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.works-category {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans-en);
+  font-size: clamp(20px, 3.1vw, 44px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-gray);
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gallery-item img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.grid-3d {
+  display: grid;
+  grid-template-columns: 39fr 25fr 36fr;
+  grid-template-rows: 1.05fr 1fr 1fr;
+  gap: clamp(6px, 0.9vw, 12px);
+  aspect-ratio: 2.35 / 1;
+}
+
+.grid-3d .item-1 { grid-column: 1 / 3; grid-row: 1 / 2; }
+.grid-3d .item-2 { grid-column: 3 / 4; grid-row: 1 / 3; }
+.grid-3d .item-3 { grid-column: 1 / 2; grid-row: 2 / 4; }
+.grid-3d .item-4 { grid-column: 2 / 3; grid-row: 2 / 3; }
+.grid-3d .item-5 { grid-column: 2 / 4; grid-row: 3 / 4; }
+
+.grid-video {
+  min-width: 0;
+  width: 100%;
+  height: 420px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.grid-video-stack {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.grid-video .gallery-item {
+  width: 100%;
+  height: 100%;
+}
+
+.more-btn {
+  border: 2.5px solid var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(14px, 2vw, 28px) 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.more-btn:hover {
+  background-color: var(--color-white);
+  color: var(--works-bg);
+}
+
+.more-arrow {
+  width: clamp(24px, 3.2vw, 48px);
+  height: clamp(24px, 3.2vw, 48px);
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  transition: transform 0.25s ease;
+}
+
+.more-btn:hover .more-arrow {
+  transform: translateX(4px);
+}
+
+.more-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-sans-en);
+  font-size: clamp(24px, 3.8vw, 54px);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+/* =========================================
+   WORKS → プロフィール間のブラインド切り替え
+========================================= */
+.section-blinds {
+  --profile-bg: #ffffff;
+  --row-height: clamp(22px, 4.5vh, 44px);
+
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: calc(var(--row-height) * -10);
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.blind-row {
+  height: var(--row-height);
+  display: flex;
+  align-items: flex-end;
+}
+
+.blind-row span {
+  display: block;
+  width: 100%;
+  background-color: var(--profile-bg);
+}
+
+.blind-row:nth-child(1) span  { height: 6%; }
+.blind-row:nth-child(2) span  { height: 14%; }
+.blind-row:nth-child(3) span  { height: 24%; }
+.blind-row:nth-child(4) span  { height: 35%; }
+.blind-row:nth-child(5) span  { height: 47%; }
+.blind-row:nth-child(6) span  { height: 59%; }
+.blind-row:nth-child(7) span  { height: 71%; }
+.blind-row:nth-child(8) span  { height: 82%; }
+.blind-row:nth-child(9) span  { height: 90%; }
+.blind-row:nth-child(10) span { height: 96%; }
+
+/* =========================================
+   TOP: Section 3 About Me / Profile
+========================================= */
+.profile {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(64px, 10vw, 120px) 24px;
+}
+
+.profile-inner {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-banner {
+  width: 100%;
+  aspect-ratio: 3.4 / 1;
+  background-color: var(--color-gray);
+  overflow: hidden;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.profile-name {
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.profile-name .en {
+  font-family: var(--font-sans-en);
+  font-weight: 400;
+}
+
+.profile-name .jp {
+  font-family: var(--font-sans-jp);
+}
+
+.profile-meta {
+  width: 100%;
+  max-width: 580px;
+  font-family: var(--font-sans-jp);
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.profile-meta p {
+  margin-bottom: 10px;
+}
+
+.profile-meta .en {
+  font-family: var(--font-sans-en);
+  font-weight: 400;
+}
+
+.profile-bio {
+  width: 100%;
+  max-width: 580px;
+  font-family: var(--font-sans-jp);
+  font-size: clamp(11px, 1.1vw, 14px);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.social-links a {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-black);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  color: var(--color-red);
+  transform: translateY(-2px);
+}
+
+.social-links svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* =========================================
+   GALLERY PAGES (modeling.html / videos-photos.html)
+========================================= */
+.gallery-header {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 64px) clamp(24px, 3vw, 40px);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans-en);
+  font-size: clamp(13px, 1.2vw, 16px);
+  letter-spacing: 0.08em;
+  border: 2px solid var(--color-white);
+  padding: 8px 18px;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: var(--color-white);
+  color: var(--works-bg);
+}
+
+.gallery-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  border-bottom: 2.5px solid var(--color-white);
+  padding-bottom: clamp(16px, 2.5vw, 28px);
+}
+
+.gallery-page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 6.8vw, 96px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.gallery-page-sub {
+  font-family: var(--font-sans-jp);
+  font-size: clamp(12px, 1.2vw, 15px);
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+  margin-top: 10px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  padding: 8px 18px;
+  font-family: var(--font-sans-en);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  background-color: var(--color-white);
+  color: var(--works-bg);
+}
+
+.gallery-main {
+  flex: 1;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) clamp(16px, 4vw, 64px) clamp(48px, 6vw, 96px);
+}
+
+.gallery-board {
+  border: 2.5px solid var(--color-white);
+  padding: clamp(14px, 2vw, 28px);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.work-card {
+  border: 2px solid var(--color-white);
+  background-color: var(--color-black);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.work-card.is-hidden {
+  display: none;
+}
+
+.work-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #161616;
+  position: relative;
+}
+
+.work-thumb.is-portrait {
+  aspect-ratio: 16 / 10;
+}
+
+.work-thumb img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card:hover .work-thumb img {
+  transform: scale(1.05);
+}
+
+.work-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-sans-en);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  z-index: 2;
+}
+
+.work-info {
+  padding: 14px 16px 16px;
+  border-top: 2px solid var(--color-white);
+  background-color: var(--color-black);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.work-info-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.work-title {
+  font-family: var(--font-sans-en), var(--font-sans-jp);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.work-meta {
+  font-family: var(--font-sans-en);
+  font-size: 12px;
+  color: var(--color-gray);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.work-desc {
+  font-family: var(--font-sans-jp);
+  font-size: 12px;
+  color: var(--color-gray);
+  line-height: 1.6;
+}
+
+.gallery-footer {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 64px) clamp(48px, 6vw, 80px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-nav-btn {
+  border: 2.5px solid var(--color-white);
+  padding: 14px 26px;
+  font-family: var(--font-sans-en);
+  font-size: clamp(14px, 1.6vw, 20px);
+  letter-spacing: 0.08em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-nav-btn:hover {
+  background-color: var(--color-white);
+  color: var(--works-bg);
+}
+
+/* =========================================
+   共通：作品拡大用ライトボックス
+========================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  cursor: zoom-out;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-caption {
+  text-align: center;
+  color: var(--color-white);
+  max-width: 720px;
+}
+
+.lightbox-caption-title {
+  font-family: var(--font-sans-en), var(--font-sans-jp);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.lightbox-caption-desc {
+  font-family: var(--font-sans-jp);
+  font-size: 13px;
+  color: var(--color-gray);
+}
+
+/* =========================================
+   Responsive (スマホ・タブレット対応：768px以下)
+========================================= */
+@media (max-width: 768px) {
+  /* ヒーロー画像：高さぴったり・左端固定 */
+  .hero {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .hero-img {
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  /* 流れるテキスト：右上のハンバーガーボタンとの間に少し余白を空ける */
+  .marquee-box {
+    width: calc(100% - 76px);
+    padding: 10px 0;
+  }
+
+  /* WORKS セクション全体 */
+  .works {
+    padding: 16px 12px clamp(240px, 46vh, 360px);
+  }
+
+  .works-heading {
+    font-size: clamp(54px, 19vw, 96px);
+    margin-bottom: 36px;
+  }
+
+  .works-block {
+    margin-bottom: 52px;
+  }
+
+  /* 左：縦書きカテゴリー / 右上：写真グリッド / 右下：横長MOREボタン */
+  .works-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 10px;
+  }
+
+  /* HTML構造を変えずに白枠を外し、子要素を .works-row のグリッドに直接並べる */
+  .works-frame {
+    display: contents;
+    border: none;
+    padding: 0;
+  }
+
+  .works-category {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: clamp(22px, 6.4vw, 32px);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .grid-3d,
+  .grid-video {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* 3D-Modeling：デザイン案の変則グリッド配置 */
+  .grid-3d {
+    aspect-ratio: auto;
+    grid-template-columns: 44fr 14fr 42fr;
+    grid-template-rows: clamp(68px, 21vw, 130px) clamp(46px, 14vw, 88px) clamp(18px, 5.5vw, 34px) clamp(78px, 24vw, 150px);
+    gap: 6px;
+  }
+  .grid-3d .item-1 { grid-column: 1 / 4; grid-row: 1 / 2; } /* レコード（全幅） */
+  .grid-3d .item-5 { grid-column: 1 / 3; grid-row: 2 / 3; } /* 廊下（中段左） */
+  .grid-3d .item-3 { grid-column: 3 / 4; grid-row: 2 / 4; } /* カメラ（中段右） */
+  .grid-3d .item-4 { grid-column: 1 / 2; grid-row: 3 / 5; } /* 机とスマホ（下段左） */
+  .grid-3d .item-2 { grid-column: 2 / 4; grid-row: 4 / 5; } /* エレベーター（下段右） */
+
+  /* Videos/Photos：上に建築全幅、下に3枚積み＋縦長2本 */
+  .grid-video {
+    height: auto;
+    grid-template-columns: 48fr 26fr 26fr;
+    grid-template-rows: clamp(56px, 16vw, 100px) clamp(210px, 64vw, 380px);
+    gap: 6px;
+  }
+  .grid-video > .gallery-item:nth-child(4) { grid-column: 1 / 4; grid-row: 1; } /* 建築内観 */
+  .grid-video > .grid-video-stack          { grid-column: 1 / 2; grid-row: 2; gap: 6px; } /* 3枚縦積み */
+  .grid-video > .gallery-item:nth-child(3) { grid-column: 2 / 3; grid-row: 2; } /* 車窓 */
+  .grid-video > .gallery-item:nth-child(1) { grid-column: 3 / 4; grid-row: 2; } /* 青空 */
+
+  /* 横長の MORE → ボタン */
+  .more-btn {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px;
+    border-width: 2px;
+  }
+
+  .more-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(22px, 6.5vw, 30px);
+  }
+
+  .more-arrow {
+    width: clamp(22px, 6vw, 28px);
+    height: clamp(22px, 6vw, 28px);
+  }
+
+  /* ブラインド切り替えをスマホの高さに合わせる */
+  .section-blinds {
+    --row-height: clamp(16px, 3.6vh, 28px);
+  }
+
+  /* プロフィール欄：中央揃え */
+  .profile {
+    min-height: auto;
+    padding: 56px 24px 72px;
+  }
+
+  .profile-banner {
+    margin-bottom: 18px;
+  }
+
+  .profile-name {
+    font-size: clamp(24px, 7vw, 34px);
+    margin-bottom: 14px;
+  }
+
+  .profile-meta,
+  .profile-bio {
+    text-align: center;
+  }
+
+  .profile-meta {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .profile-meta p {
+    margin-bottom: 4px;
+  }
+
+  .profile-bio {
+    font-size: 10px;
+    margin-bottom: 24px;
+  }
+
+  /* ギャラリー下層ページ */
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D-Modeling | MIMURAKUN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display+SC:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="page-gallery">
+
+  <!-- 右上の固定メニューボタン -->
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- オーバーレイメニュー -->
+  <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+    <ul class="nav-list">
+      <li><a href="./index.html#top" class="nav-link">TOP</a></li>
+      <li><a href="./modeling.html" class="nav-link is-current">3d-modeling</a></li>
+      <li><a href="./videos-photos.html" class="nav-link">videoes/photoes</a></li>
+      <li><a href="./index.html#about" class="nav-link">about me</a></li>
+    </ul>
+  </nav>
+
+  <!-- ヘッダー -->
+  <header class="gallery-header">
+    <a href="./index.html" class="back-link">← BACK TO TOP</a>
+    <div class="gallery-title-wrap">
+      <div>
+        <h1 class="gallery-page-title">3D-MODELING</h1>
+        <p class="gallery-page-sub">Blenderを中心に制作した3DCG・ライティング作品一覧</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ギャラリー本体 -->
+  <main class="gallery-main">
+    <div class="gallery-board">
+      <div class="work-grid">
+
+        <article class="work-card" data-lightbox data-title="Record Player" data-desc="Blender / Toon & Painterly Shading">
+          <div class="work-thumb">
+            <img src="./record.jpg" alt="レコードプレイヤーの3DCG" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Record Player</h2>
+              <span class="work-meta">Blender</span>
+            </div>
+            <p class="work-desc">アニメ調のテクスチャリングとライティングのテストで制作しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-lightbox data-title="Elevator" data-desc="Blender / Photoreal Lighting">
+          <div class="work-thumb">
+            <img src="./elevator.jpg" alt="エレベーターの3DCG" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Elevator</h2>
+              <span class="work-meta">Blender</span>
+            </div>
+            <p class="work-desc">ちなみにエレベーター内の液晶は本来存在していない9階目を指しています。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-lightbox data-title="OLYMPUS OM" data-desc="Blender / Hard Surface Modeling">
+          <div class="work-thumb">
+            <img src="camera.png" alt="フィルムカメラの3DCG" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">OLYMPUS OM</h2>
+              <span class="work-meta">Blender</span>
+            </div>
+            <p class="work-desc">高校の文化祭のポスターに使用するために制作しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-lightbox data-title="After School" data-desc="Blender / Atmospheric Scene">
+          <div class="work-thumb">
+            <img src="emo.jpg" alt="放課後の机の3DCG" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">After School</h2>
+              <span class="work-meta">Blender</span>
+            </div>
+            <p class="work-desc">CG部ネクストスターズ2026に応募した作品です。選考落ちですが、、、</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-lightbox data-title="Corridor" data-desc="Blender / VHS & Backrooms Style">
+          <div class="work-thumb">
+            <img src="holorhole.png" alt="暗い廊下の3DCG" />
+          </div>
+          <div class="work-info">
+            <div class="work-info-head">
+              <h2 class="work-title">Corridor</h2>
+              <span class="work-meta">Blender</span>
+            </div>
+            <p class="work-desc">backroomsから着想を得て、自分の高校の廊下を無限回廊にして制作しました。</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ページ下部ナビ -->
+  <footer class="gallery-footer">
+    <a href="./index.html" class="page-nav-btn">← TOP</a>
+    <a href="./videos-photos.html" class="page-nav-btn">VIDEOS / PHOTOS →</a>
+  </footer>
+
+  <!-- 拡大用ライトボックス -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption">
+      <p class="lightbox-caption-title" id="lightboxTitle"></p>
+      <p class="lightbox-caption-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
